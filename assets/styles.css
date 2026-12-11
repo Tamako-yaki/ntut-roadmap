@@ -57,6 +57,9 @@
     .footer.warn { color: var(--amber); background: var(--amber-bg); }
     .footer.danger { color: var(--red); background: var(--red-bg); }
     .cross-input { width: 70px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 5px; }
+    .alloc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 13px 14px; }
+    .alloc-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .alloc-item .cross-input { width: 64px; }
     .notice { margin: 12px 0; padding: 10px 14px; border-radius: 8px; background: var(--red-bg); color: var(--red); font-size: 12px; line-height: 1.6; }
     .summary, .boya { padding: 14px; border-radius: 10px; background: var(--panel); }
     .summary-head, .bucket-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
@@ -97,6 +100,7 @@
       .actions { justify-content: flex-start; margin-top: 12px; }
       .stats, .done-grid { grid-template-columns: repeat(2, 1fr); }
       .course-columns { grid-template-columns: 1fr; gap: 8px; }
+      .alloc-grid { grid-template-columns: 1fr; }
       .summary-grid { grid-template-columns: 1fr; }
       .footer { flex-wrap: wrap; }
     }

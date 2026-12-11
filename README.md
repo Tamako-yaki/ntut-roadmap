@@ -7,7 +7,7 @@ Open `index.html` directly, or serve the repository with `python3 -m http.server
 ## Pages
 
 - **修課紀錄**: all 45 course records from 113-1 through 115-0, grouped into collapsible semesters. Includes stages, course numbers/codes, EMI, zero-credit courses and withdrawals.
-- **選課計劃**: existing future course selections and cross/free credits, with workload and projected totals.
+- **選課計劃**: per-semester credit allocation by category (共通必修 / 專業必修 / 專業選修 / 跨域+自由), without fixed course names, with workload and projected totals.
 - **學分狀況**: earned vs projected category totals, remaining gaps, and completed general-education courses.
 
 ## Architecture
@@ -17,7 +17,7 @@ Open `index.html` directly, or serve the repository with `python3 -m http.server
 | `index.html` | Page shell and dialogs |
 | `assets/styles.css` | Responsive presentation |
 | `data/transcripts.js` | Transcript course records and reported semester statistics |
-| `data/plan.js` | Future course options and existing graduation targets |
+| `data/plan.js` | Default per-semester category credit allocations and existing graduation targets |
 | `assets/model.js` | Pure earned-credit and projection calculations |
 | `assets/storage.js` | Local persistence and import validation |
 | `assets/app.js` | Rendering and interaction |
@@ -42,13 +42,13 @@ The supplied `113-1.pdf`, `113-2.pdf`, `114-1.pdf`, and `114-2.pdf` are the sour
 
 W withdrawals earn zero credits. Numeric passing scores (60+) and P earn the course's credits. Zero-credit requirements remain visible. In 114-2, the transcript reports 19 enrolled credits as well as 19 earned credits, excluding the two W courses (6 credits). The old unsupported class/department rankings and cumulative average are no longer shown. Semester averages use the printed one-decimal figures, rather than reconstructing an official average from rounded data.
 
-Graduation targets (28/63/21/20 = 132), course-to-bucket assignments and elective overflow recognition remain **existing planning assumptions**, not facts established by these transcripts. `bucket` is explicitly separate from transcript `type`. General-education courses total 10 earned credits and are already included in the common-required bucket. The transcripts do not establish their dimensions; the former unverified app-bug claim and dimension breakdown have been replaced with the actual course list. The official 113 curriculum standard lists separate 2-credit and 1-credit `學生自選向度` courses. The missing 1-credit course is included once; this personal plan allows placing it in either 115-2 or 116-1. The 115-0 internship adds 2 earned major-required credits and is removed from the 115-2 projection. Future required courses are assumed to be passed in projections, never counted as earned history. This is a planning aid, not an official graduation audit.
+Graduation targets (28/63/21/20 = 132), course-to-bucket assignments and elective overflow recognition remain **existing planning assumptions**, not facts established by these transcripts. `bucket` is explicitly separate from transcript `type`. General-education courses total 10 earned credits and are already included in the common-required bucket. The transcripts do not establish their dimensions; the former unverified app-bug claim and dimension breakdown have been replaced with the actual course list. The official 113 curriculum standard lists separate 2-credit and 1-credit `學生自選向度` courses. The missing 1-credit course is included once, by default in the 115-2 common-required allocation; the planner can move that credit to 116-1 freely. The 115-0 internship adds 2 earned major-required credits and is removed from the 115-2 projection. Future required courses are assumed to be passed in projections, never counted as earned history. This is a planning aid, not an official graduation audit.
 
-To add a later transcript, append a semester to `data/transcripts.js`, retaining a distinct semester/course-number ID, and verify its sum against the reported earned credits. Reconcile the future plan at the same time so a completed semester is no longer projected. To change future course options or verified targets, edit `data/plan.js`.
+To add a later transcript, append a semester to `data/transcripts.js`, retaining a distinct semester/course-number ID, and verify its sum against the reported earned credits. Reconcile the future plan at the same time so a completed semester is no longer projected. To change the default future allocation or verified targets, edit `data/plan.js`; the planner page lets you override the numbers per semester without touching course names.
 
 ## Saved plans
 
-Selections remain local to the browser/device. Existing keys `ntut-roadmap-checked` and `ntut-roadmap-cross` and the version-1 JSON export format are preserved; `ntut-roadmap-placements` stores the semester chosen for flexible required courses. Older version-1 exports remain importable and use the default placement. Export/import moves selections between devices; it does not modify the transcript source records. Unknown stale course/semester IDs are ignored. Invalid imports are rejected before replacing the current plan. Cross/free inputs accept integers from 0 to 20. Storage failures show an export-backup message.
+Selections remain local to the browser/device under the `ntut-roadmap-alloc` key as a version-2 JSON export of per-semester category credits. Older version-1 exports (named-course checkboxes plus `cross`) remain importable: `cross` maps to the `free` category and the remaining categories fall back to the plan defaults. Export/import moves allocations between devices; it does not modify the transcript source records. Unknown stale semester IDs are ignored. Invalid imports are rejected before replacing the current plan. Each category accepts integers from 0 to 30 per semester. Storage failures show an export-backup message.
 
 ## Verification
 
